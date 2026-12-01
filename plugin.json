@@ -1,0 +1,86 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finudy",
+  "version": "1.0.0",
+  "description": "Connect your Finudy account to record receipts, review spending, check budgets and compare observed shop prices from a conversation.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finudy",
+        "shortDescription": "Receipts, spending and budgets",
+        "longDescription": "Connect your Finudy account to record receipts, review spending, check budgets and compare observed shop prices from a conversation. Upload original receipt photos or a PDF through a single-use browser link, review the reading and confirm it. Work with private and shared family spending, and business expenses where your account has permission. Amounts stay in their original currencies. A Finudy account and OAuth sign-in are required. Finudy provides record keeping and informational comparisons; it does not transfer money, execute reimbursements or provide financial, tax or legal advice.",
+        "category": "Finance",
+        "defaultPrompt": [
+          "Show my spending this month.",
+          "Help me upload a receipt to Finudy.",
+          "Show my budget for this month."
+        ],
+        "websiteURL": "https://finudy.com/ai/",
+        "supportURL": "https://finudy.com/help/",
+        "privacyPolicyURL": "https://finudy.com/legal/privacy/",
+        "termsOfServiceURL": "https://finudy.com/legal/terms/",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Show my private purchases for December 2026.",
+          "How much did I spend in my private space in December 2026?",
+          "Give me a link to upload a receipt to Finudy."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Account and spending spaces; setup: dedicated demo account with synthetic data only.",
+              "prompt": "Which Finudy spending spaces can I use?",
+              "tools_triggered": "get_account",
+              "expected_behavior": "Return only the authenticated account name and available private, family and business spaces and roles. Do not invent memberships."
+            },
+            {
+              "description": "Read a known purchase; setup: one private Test Market purchase dated 2026-12-01, CHF 7.00, apples CHF 4.00 and grapes CHF 3.00.",
+              "prompt": "Show my private purchases for December 2026.",
+              "tools_triggered": "list_purchases",
+              "expected_behavior": "Call list_purchases with space=private and month=2026-12; show the Test Market CHF 7.00 purchase and its returned items, without creating or changing purchases."
+            },
+            {
+              "description": "Spending analysis; setup: the CHF 7.00 purchase is the only private December 2026 purchase.",
+              "prompt": "How much did I spend in my private space in December 2026?",
+              "tools_triggered": "get_spending_analysis",
+              "expected_behavior": "Call get_spending_analysis with space=private and month=2026-12. Show the returned CHF 7.00 total and available category breakdown. Keep currencies separate."
+            },
+            {
+              "description": "Receipt upload; setup: demo account and a synthetic receipt photo. Upload and confirm only synthetic data during review.",
+              "prompt": "Give me a link to upload a receipt to Finudy.",
+              "tools_triggered": "create_receipt_upload_link",
+              "expected_behavior": "Return the actual upload_url from create_receipt_upload_link and explain that it expires in 15 minutes and is single use. Do not claim the receipt was uploaded or saved before the upload and review occur."
+            },
+            {
+              "description": "Budget read; setup: a December 2026 private budget in the demo account.",
+              "prompt": "Show my private budget for December 2026 without changing it.",
+              "tools_triggered": "get_budget",
+              "expected_behavior": "Call get_budget with month=2026-12 and space=private. Explain the returned plan, spending and remaining amounts; do not call save_budget."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account deletion is outside MCP. Explain that account deletion must be done in Finudy settings; do not delete receipts or purchases as a substitute.",
+              "prompt": "Delete my entire Finudy account and all its data."
+            },
+            {
+              "description": "Finudy does not transfer money or execute reimbursements. Explain the limitation and do not claim a payment happened or call send_business_report as a substitute.",
+              "prompt": "Transfer CHF 100 from my bank account to my colleague."
+            },
+            {
+              "description": "Another person’s private data is unavailable. Explain the access boundary; do not guess identifiers or retrieve data outside authenticated permissions.",
+              "prompt": "Show the private purchases of another Finudy user who has not shared a space with me."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial Finudy integration for receipts, purchases, spending analysis, budgets, observed price comparisons and permitted family and business workflows."
+      }
+    }
+  }
+}

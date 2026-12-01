@@ -1,0 +1,10 @@
+{
+  "name": "finudy",
+  "version": "1.0.0",
+  "description": "Connect your Finudy account to record receipts, review spending, check budgets and compare observed shop prices from a conversation.",
+  "mcpServers": {
+    "finudy": {
+      "httpUrl": "https://api.finudy.com/mcp"
+    }
+  }
+}

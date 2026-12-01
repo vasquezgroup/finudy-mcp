@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finudy": {
+      "type": "http",
+      "url": "https://api.finudy.com/mcp"
+    }
+  }
+}

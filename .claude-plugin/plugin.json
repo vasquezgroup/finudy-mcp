@@ -1,0 +1,16 @@
+{
+  "name": "finudy",
+  "version": "1.0.0",
+  "description": "Connect your Finudy account to record receipts, review spending, check budgets and compare observed shop prices from a conversation.",
+  "homepage": "https://finudy.com/ai/",
+  "author": {
+    "name": "Finudy",
+    "email": "info@finudy.com",
+    "url": "https://finudy.com/"
+  },
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://finudy.com/ai/",
+  "supportUrl": "https://finudy.com/help/",
+  "privacyPolicyUrl": "https://finudy.com/legal/privacy/",
+  "termsOfServiceUrl": "https://finudy.com/legal/terms/"
+}
