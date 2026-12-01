@@ -37,7 +37,7 @@ An upload link expires in 15 minutes and accepts receipt photos or one PDF. Revi
 
 ## Account access and limits
 
-A Finudy account is required. If you registered with Apple or Google, first set a Finudy password using the app's password-reset flow. OAuth allows the assistant to read and change the connected account's receipts, purchases, budgets and permitted shared data. Grant access only to an assistant you trust.
+A Finudy account is required. Choose Continue with Google, Continue with Apple, or sign in with email on the Finudy connection page, then review and allow the assistant's access. Your normal second-step verification still applies. OAuth allows the assistant to read and change the connected account's receipts, purchases, budgets and permitted shared data. Grant access only to an assistant you trust.
 
 Deleting an account, full account exports and signing out other devices stay in the Finudy app. Finudy does not transfer money or execute reimbursements.
 
